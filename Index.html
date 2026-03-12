@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lion Sports</title>
+  <style>
+    :root{--bg:#fff;--panel:#f6f7f9;--panel2:#eef0f3;--text:#111827;--muted:#6b7280;--border:#d1d5db;--shadow:0 10px 25px rgba(17,24,39,.08);--radius:16px;--accent:#111827}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+    .container{width:min(1120px,92vw);margin:0 auto}
+    .header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .header__row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+    .brand__mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);font-weight:800;letter-spacing:.5px}
+    .nav{display:flex;gap:10px}
+    .nav__link{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:12px}
+    .nav__link:hover{background:var(--panel);color:var(--text)}
+    .nav__link.is-active{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+    .header__actions{display:flex;gap:10px;align-items:center}
+    .cartPill{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:600}
+    .section{padding:22px 0}
+    .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;padding:22px 0 10px}
+    .hero h1{margin:0 0 8px;font-size:clamp(26px,3vw,40px)}
+    .muted{color:var(--muted)} .small{font-size:13px}
+    .hero__card{background:linear-gradient(180deg,var(--panel),#fff);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:grid;gap:10px}
+    .hero__stat{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.65);border:1px solid var(--border)}
+    .section__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .search input{width:min(320px,55vw);padding:12px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;outline:none}
+    .search input:focus{border-color:#9ca3af}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+    .card__img{height:140px;background:linear-gradient(135deg,var(--panel2),#fff);border-bottom:1px solid var(--border);display:flex;align-items:flex-end;padding:14px}
+    .badge{display:inline-flex;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.75);font-weight:700;font-size:12px}
+    .card__body{padding:14px;display:grid;gap:10px}
+    .card__title{margin:0;font-size:16px}
+    .card__desc{margin:0;color:var(--muted);font-size:14px;line-height:1.35}
+    .card__row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .price{font-weight:800;letter-spacing:.2px}
+    .btn{border:1px solid var(--border);background:#fff;color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:700}
+    .btn:hover{background:var(--panel)} .btn--primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .btn--primary:hover{filter:brightness(1.05)} .btn--ghost{background:transparent}
+    .btn--full{width:100%;padding:12px 14px}
+    .panel{background:linear-gradient(180deg,var(--panel),#fff);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .checkout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+    .cartList{display:grid;gap:10px;margin-top:10px}
+    .cartItem{display:flex;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.7)}
+    .cartItem__thumb{width:64px;height:64px;border-radius:14px;border:1px solid var(--border);background:linear-gradient(135deg,var(--panel2),#fff)}
+    .cartItem__info{flex:1}
+    .cartItem__title{margin:0;font-weight:800}
+    .cartItem__meta{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .cartItem__actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:140px}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:34px;height:34px;border-radius:12px}
+    .qty input{width:46px;text-align:center;padding:8px 6px;border-radius:12px;border:1px solid var(--border)}
+    .totals{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);display:grid;gap:8px}
+    .totals__row{display:flex;justify-content:space-between;align-items:center}
+    .totals__row--grand{padding-top:8px;border-top:1px solid var(--border);font-size:18px}
+    .formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+    .field{display:grid;gap:6px} .field--full{grid-column:1 / -1}
+    .field__label{font-size:13px;color:var(--muted)}
+    .field input,.field select{padding:12px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;outline:none}
+    .field input:focus,.field select:focus{border-color:#9ca3af}
+    .row{display:flex;gap:10px} .row--end{justify-content:flex-end;margin-top:12px}
+    .footer{border-top:1px solid var(--border);margin-top:24px}
+    .footer__row{display:flex;justify-content:space-between;gap:12px;padding:16px 0}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.checkout{grid-template-columns:1fr}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}.nav{display:none}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a class="brand" href="#products" aria-label="Lion Sports Home">
+        <span class="brand__mark">LS</span>
+        <span class="brand__text"><strong>Lion</strong> Sports</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav__link is-active" data-nav href="#products">Products</a>
+        <a class="nav__link" data-nav href="#checkout">Checkout</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="clearCartBtn" type="button">Clear Cart</button>
+        <a class="cartPill" href="#checkout">Cart: <span id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="products">
+      <div>
+        <h1>Built for training. Styled for everyday.</h1>
+        <p class="muted">Lion Sports — premium essentials in a clean white & grey theme. Add items to cart and checkout.</p>
+      </div>
+      <div class="hero__card">
+        <div class="hero__stat"><span class="muted">Shipping</span><strong>Free over $75</strong></div>
+        <div class="hero__stat"><span class="muted">Returns</span><strong>30 days</strong></div>
+        <div class="hero__stat"><span class="muted">Support</span><strong>24/7</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>Featured Products</h2>
+        <div class="search"><input id="searchInput" type="search" placeholder="Search products..." /></div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Quick View</h2>
+      <div class="panel" id="quickView"><div class="muted">Select a product to see details.</div></div>
+    </section>
+
+    <section class="section" id="checkout">
+      <h1>Checkout</h1>
+      <p class="muted">Review your cart and complete your order.</p>
+
+      <div class="checkout">
+        <div class="panel">
+          <h2 style="margin:0 0 6px;">Your Cart</h2>
+          <div id="cartEmpty" class="muted">Your cart is empty. Add products above.</div>
+          <div id="cartItems" class="cartList"></div>
+
+          <div class="totals">
+            <div class="totals__row"><span class="muted">Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="totals__row"><span class="muted">Shipping</span><strong id="shipping">$0.00</strong></div>
+            <div class="totals__row totals__row--grand"><span>Total</span><strong id="total">$0.00</strong></div>
+          </div>
+
+          <div class="row row--end">
+            <a class="btn btn--ghost" href="#products">Continue shopping</a>
+          </div>
+        </div>
+
+        <form class="panel" id="checkoutForm">
+          <h2 style="margin:0 0 6px;">Customer Details</h2>
+
+          <div class="formGrid">
+            <label class="field">
+              <span class="field__label">Full Name</span>
+              <input required name="name" placeholder="Alex Johnson" />
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input required type="email" name="email" placeholder="alex@email.com" />
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Address</span>
+              <input required name="address" placeholder="123 Street Name" />
+            </label>
+            <label class="field">
+              <span class="field__label">City</span>
+              <input required name="city" placeholder="London" />
+            </label>
+            <label class="field">
+              <span class="field__label">Postcode</span>
+              <input required name="postcode" placeholder="SW1A 1AA" />
+            </label>
+            <label class="field">
+              <span class="field__label">Payment Method</span>
+              <select name="payment" required>
+                <option value="card" selected>Card</option>
+                <option value="cod">Cash on Delivery</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="btn btn--primary btn--full" type="submit">Place Order</button>
+          <p class="muted small">Demo checkout (no real payment). Cart is stored in your browser.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel" id="orderResult" style="display:none;"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <div class="muted">© <span id="year"></span> Lion Sports. All rights reserved.</div>
+      <div class="muted">White & Grey Theme · GitHub Pages</div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS=[
+      {id:"ls-tee",name:"Lion Performance Tee",desc:"Breathable training tee with a clean athletic fit.",price:28,tag:"Apparel"},
+      {id:"ls-hoodie",name:"Lion Core Hoodie",desc:"Soft fleece hoodie for warm-ups and cool-downs.",price:54,tag:"Apparel"},
+      {id:"ls-shorts",name:"Lion Flex Shorts",desc:"Lightweight shorts built for mobility and comfort.",price:32,tag:"Apparel"},
+      {id:"ls-socks",name:"Lion Grip Socks",desc:"Cushioned socks with anti-slip support.",price:12,tag:"Accessories"},
+      {id:"ls-bottle",name:"Lion Steel Bottle",desc:"Insulated bottle to keep drinks cold for hours.",price:22,tag:"Accessories"},
+      {id:"ls-bag",name:"Lion Gym Bag",desc:"Minimal duffel with multiple compartments.",price:48,tag:"Gear"}
+    ];
+    const CART_KEY="lionSportsCart_githubpages_v1";
+    const money=n=>`$${n.toFixed(2)}`;
+    const loadCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||{}}catch{return {}}};
+    const saveCart=c=>localStorage.setItem(CART_KEY,JSON.stringify(c));
+    const clearCart=()=>localStorage.removeItem(CART_KEY);
+    const cartCount=c=>Object.values(c).reduce((a,b)=>a+b,0);
+    const findProduct=id=>PRODUCTS.find(p=>p.id===id);
+    const subtotal=c=>Object.entries(c).reduce((s,[id,q])=>{const p=findProduct(id);return p?s+p.price*q:s},0);
+    const shippingCost=sub=>(sub>=75||sub===0)?0:6;
+
+    function setYear(){const el=document.getElementById("year"); if(el) el.textContent=new Date().getFullYear();}
+    function updateCartPill(){document.getElementById("cartCount").textContent=cartCount(loadCart());}
+    function setActiveNav(){
+      const hash=location.hash||"#products";
+      document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("is-active",a.getAttribute("href")===hash));
+    }
+    window.addEventListener("hashchange",()=>{setActiveNav();});
+
+    function renderProducts(filterText=""){
+      const grid=document.getElementById("productGrid");
+      const q=filterText.trim().toLowerCase();
+      const items=PRODUCTS.filter(p=>!q||p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.tag.toLowerCase().includes(q));
+      grid.innerHTML=items.map(p=>`
+        <article class="card">
+          <div class="card__img"><span class="badge">${p.tag}</span></div>
+          <div class="card__body">
+            <h3 class="card__title">${p.name}</h3>
+            <p class="card__desc">${p.desc}</p>
+            <div class="card__row">
+              <div class="price">${money(p.price)}</div>
+              <div class="row">
+                <button class="btn btn--ghost" data-qv="${p.id}" type="button">Quick View</button>
+                <button class="btn btn--primary" data-add="${p.id}" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>`).join("");
+
+      grid.querySelectorAll("[data-add]").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          const id=btn.getAttribute("data-add");
+          const cart=loadCart();
+          cart[id]=(cart[id]||0)+1;
+          saveCart(cart);
+          updateCartPill();
+          renderCheckout();
+        });
+      });
+      grid.querySelectorAll("[data-qv]").forEach(btn=>btn.addEventListener("click",()=>showQuickView(btn.getAttribute("data-qv"))));
+    }
+
+    function showQuickView(id){
+      const box=document.getElementById("quickView");
+      const p=findProduct(id); if(!p) return;
+      box.innerHTML=`
+        <div class="row" style="justify-content:space-between; align-items:flex-start; flex-wrap:wrap;">
+          <div style="min-width:240px;">
+            <h3 style="margin:0 0 6px;">${p.name}</h3>
+            <div class="muted">${p.tag}</div>
+            <p class="muted" style="margin:10px 0 0;">${p.desc}</p>
+          </div>
+          <div style="display:grid; gap:10px; min-width:220px;">
+            <div class="panel" style="padding:12px; border-radius:14px;">
+              <div class="muted small">Price</div>
+              <div style="font-size:22px; font-weight:900;">${money(p.price)}</div>
+            </div>
+            <button class="btn btn--primary" id="qvAddBtn" type="button">Add to Cart</button>
+          </div>
+        </div>`;
+      document.getElementById("qvAddBtn").addEventListener("click",()=>{
+        const cart=loadCart(); cart[id]=(cart[id]||0)+1; saveCart(cart);
+        updateCartPill(); renderCheckout();
+      });
+    }
+
+    function renderCheckout(){
+      const list=document.getElementById("cartItems");
+      const empty=document.getElementById("cartEmpty");
+      const cart=loadCart();
+      const entries=Object.entries(cart).filter(([_,q])=>q>0);
+
+      empty.style.display=entries.length?"none":"block";
+      list.innerHTML=entries.map(([id,qty])=>{
+        const p=findProduct(id); if(!p) return "";
+        return `
+          <div class="cartItem" data-item="${id}">
+            <div class="cartItem__thumb"></div>
+            <div class="cartItem__info">
+              <p class="cartItem__title">${p.name}</p>
+              <p class="cartItem__meta">${p.tag} · ${money(p.price)} each</p>
+            </div>
+            <div class="cartItem__actions">
+              <div class="qty">
+                <button class="btn btn--ghost" data-dec type="button">−</button>
+                <input aria-label="Quantity" value="${qty}" inputmode="numeric" />
+                <button class="btn btn--ghost" data-inc type="button">+</button>
+              </div>
+              <button class="btn btn--ghost" data-remove type="button">Remove</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      list.querySelectorAll(".cartItem").forEach(row=>{
+        const id=row.getAttribute("data-item");
+        const input=row.querySelector("input");
+        const setQty=(newQty)=>{
+          const c=loadCart();
+          if(newQty<=0) delete c[id]; else c[id]=newQty;
+          saveCart(c); updateCartPill(); renderCheckout();
+        };
+        row.querySelector("[data-dec]").addEventListener("click",()=>setQty((loadCart()[id]||1)-1));
+        row.querySelector("[data-inc]").addEventListener("click",()=>setQty((loadCart()[id]||0)+1));
+        row.querySelector("[data-remove]").addEventListener("click",()=>setQty(0));
+        input.addEventListener("change",()=>{
+          const v=Math.max(0,parseInt(input.value||"0",10));
+          setQty(Number.isFinite(v)?v:0);
+        });
+      });
+
+      const sub=subtotal(cart);
+      const ship=shippingCost(sub);
+      const tot=sub+ship;
+      document.getElementById("subtotal").textContent=money(sub);
+      document.getElementById("shipping").textContent=money(ship);
+      document.getElementById("total").textContent=money(tot);
+    }
+
+    function wireCheckoutForm(){
+      const form=document.getElementById("checkoutForm");
+      const result=document.getElementById("orderResult");
+      form.addEventListener("submit",(e)=>{
+        e.preventDefault();
+        const cart=loadCart();
+        const sub=subtotal(cart);
+        if(sub===0){ alert("Your cart is empty."); return; }
+        const data=Object.fromEntries(new FormData(form).entries());
+        const ship=shippingCost(sub);
+        const tot=sub+ship;
+
+        result.style.display="block";
+        result.innerHTML=`
+          <h2 style="margin:0 0 6px;">Order placed</h2>
+          <p class="muted" style="margin:0 0 10px;">Thanks, ${data.name}. Confirmation sent to <strong>${data.email}</strong>.</p>
+          <div class="panel" style="padding:12px; border-radius:14px;">
+            <div class="muted small">Total</div>
+            <div style="font-size:22px; font-weight:900;">${money(tot)}</div>
+          </div>
+          <p class="muted small" style="margin-top:10px;">Payment: ${String(data.payment).toUpperCase()} · Shipping: ${money(ship)}</p>
+        `;
+
+        clearCart(); updateCartPill(); renderCheckout(); form.reset();
+        location.hash="#checkout";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      setYear(); updateCartPill(); setActiveNav();
+      document.getElementById("clearCartBtn").addEventListener("click",()=>{clearCart(); updateCartPill(); renderCheckout();});
+      const search=document.getElementById("searchInput");
+      renderProducts("");
+      search.addEventListener("input",()=>renderProducts(search.value));
+      renderCheckout();
+      wireCheckoutForm();
+    });
+  </script>
+</body>
+</html>
